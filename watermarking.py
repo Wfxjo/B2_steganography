@@ -23,5 +23,5 @@ def convert_text_in_binary(text, binary): # question 3.1
     text = "EVE"
     binary_text = ''.join(format(char_byte, '08b') for char_byte in bytearray(text, 'utf-8'))
     print("binaire :", binary_text)
-
+    
 convert_text_in_binary("EVE", None)
