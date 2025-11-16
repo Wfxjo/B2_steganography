@@ -1,27 +1,70 @@
-from PIL import Image
+# Sans la correction faite en classe :
 
-# question 1
-def open_image(path):
+from PIL import Image
+import numpy
+
+
+
+def read_image(path): # question 1
     image = Image.open("wall-e.jpeg")
-    image.show()
     return image
 
-image = open_image("wall-e.jpeg")
+
+
+def display_image(image):
+    image.show()
 
 
 
-def get_pixel_image(image, x, y): # question 2
-    x, y = 100, 150
-    pixel = image.getpixel((x, y))
-    print(f"Valeur du pixel en ({x}, {y}) : {pixel}")
+def convert_image_to_array(image):
+    return numpy.array(image)
 
-get_pixel_image(image, 100, 150)
+
+
+def get_even_array_from_array(image_array):
+    return image_array - image_array % 2
+
+
+
+def raster_scan(image_array):
+    for index_row, row in enumerate(image_array):
+        for index_col, pixel in enumerate(row):
+            print(f"row {index_row}, col {index_col} : {pixel}")
+            print("_"*20)
 
 
 
 def convert_text_in_binary(text, binary): # question 3.1
-    text = "EVE"
-    binary_text = ''.join(format(char_byte, '08b') for char_byte in bytearray(text, 'utf-8'))
+    binary_text = ''.join(format(char_byte, '08b')
+
+    for char_byte in bytearray(text, 'utf-8'))
+    
     print("binaire :", binary_text)
     
-convert_text_in_binary("EVE", None)
+
+
+def encode_in_image(text, even_image_array):
+    
+    flat_array = even_image_array.flatten()
+    
+    if len(binary_text) > len(flat_array):
+        raise ValueError("message too long.")
+    
+    for pixel_index, bit in enumerate(binary_text):
+        if bit == '1':
+            flat_array[pixel_index] += 1
+
+    encoded_array = flat_array.reshape(even_image_array.shape)
+    return encoded_array
+
+
+
+
+if __name__ == "__main__":
+    image = read_image("wall-e.jpeg")
+    display_image(image)
+    image_array = convert_image_to_array(image)
+    even_image_array = get_even_array_from_array(image_array)
+    # raster_scan(even_image_array)
+    # get_pixel_image(image, 294, 14)
+    convert_text_in_binary("EVE", None)
